@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X-Cube Stage 3: dark (night) scheme in GameCube purple, matching
+         values/colors.xml. Backgrounds themselves become true black via
+         the UseBlackBackgrounds theme overlay (on by default in Stage 3). -->
+    <color name="dolphin_primary">#C9AFFF</color>
+    <color name="dolphin_onPrimary">#381E72</color>
+    <color name="dolphin_primaryContainer">#4F378B</color>
+    <color name="dolphin_onPrimaryContainer">#E9DEFF</color>
+    <color name="dolphin_secondary">#CCC2DC</color>
+    <color name="dolphin_onSecondary">#332D41</color>
+    <color name="dolphin_secondaryContainer">#4A4458</color>
+    <color name="dolphin_onSecondaryContainer">#E8DEF8</color>
+    <color name="dolphin_tertiary">#EFB8C8</color>
+    <color name="dolphin_onTertiary">#633B48</color>
+    <color name="dolphin_tertiaryContainer">#7D5260</color>
+    <color name="dolphin_onTertiaryContainer">#FFD8E4</color>
+    <color name="dolphin_inversePrimary">#6D28D9</color>
+</resources>

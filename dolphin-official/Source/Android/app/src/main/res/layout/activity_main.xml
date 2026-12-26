@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coordinator_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <!-- X-Wii / X-Cube Stage 8: live library wallpaper layer, behind
+         everything else in the library. LibraryWallpaper.attach()
+         shows exactly one of: the built-in animated effect
+         (AnimatedWallpaperView, drawn in code - no bundled art), the
+         user's animated image (GIF/WebP), or the user's video
+         (MP4/WebM). While it is attached, MainActivity makes the
+         app bar / tabs / pager backgrounds transparent so the
+         wallpaper shows through. -->
+    <FrameLayout
+        android:id="@+id/wallpaper_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <org.dolphinemu.dolphinemu.utils.AnimatedWallpaperView
+            android:id="@+id/wallpaper_builtin"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/wallpaper_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <VideoView
+            android:id="@+id/wallpaper_video"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="false"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:liftOnScroll="false"
+        app:elevation="0dp">
+
+        <!-- X-Wii / X-Cube Stage 8 (item 1): the MaterialToolbar is
+             GONE. Stage 6 emptied its menu (the items live on the
+             bottom-screen companion now), but the empty bar itself
+             stayed - a full action-bar-height strip of dead space at
+             the top of the screen, with the version subtitle at its
+             left (items 5/8). Removing the bar gives the top screen
+             the full area back. -->
+
+        <!-- X-Wii / X-Cube Stage 9 (item 1): the branding bar (the
+             centered "XW" / "Nintendo Wii" - "XC" / "Nintendo
+             GameCube" title lockup) is REMOVED too, per Xue's Stage 8
+             device test - he wants no title at the top of the main
+             screen at all (and plans to share the apps, so no
+             platform names in the header). The brand_title /
+             brand_platform_name strings stay in the flavor resources
+             (unused) so nothing else that references them breaks. -->
+
+        <!-- X-Wii / X-Cube Stage 9.3 (item 14): the platform
+             TabLayout is REMOVED entirely. Stage 9.2 only zeroed
+             its indicator, but the strip itself stayed in the
+             hierarchy - invisible, yet still focusable: Xue's v19
+             test could still navigate up to it and see the
+             selection coloring announce a tab/folder area that
+             doesn't exist. Each flavor's pager has exactly ONE
+             page (X-Wii: Wii, X-Cube: GameCube), so the strip had
+             no switching left to do. The app bar remains as an
+             (empty) inset anchor; the pager below works exactly
+             as before without the tab strip. -->
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/pager_platforms"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/colorSurface"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <View
+        android:id="@+id/workaround_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="bottom"
+        android:clickable="true"
+        android:focusable="false"
+        android:background="@android:color/transparent" />
+
+    <!-- X-Wii / X-Cube Stage 9.4 (item 1): the Stage 8 screen-switch
+         corner badges ("L = Bottom screen" / "R = Top screen") are
+         DELETED, together with the L/R control-switching action
+         itself - Xue's v20 test: the top screen is a pure showcase
+         now and the switching is never used. Library game cycling
+         moved to L1 / R1 (Stage 9.4 item 2); the bottom screen's
+         own small corner labels carry that hint instead. -->
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,66 @@
+# GitHub publish attempt — XW/XC — 2026-12-25 (~10:25 CST go)
+
+Task: publish XW/XC (Dolphin split, vc27 state) to a new public repo
+TheXeffect/xw-xc, with README block, source push, and a v27 Release
+with both APKs. Xue's explicit go given 2026-12-25 ~10:25 CST
+("publish these in GitHub. We're all set on these.").
+
+## BLOCKED at step 1 — repo creation
+
+- `create_repository` via the GitHub connector failed:
+  POST https://api.github.com/user/repos: 403
+  "Resource not accessible by integration"
+  (Same 403 seen before: the Muse GitHub App integration cannot
+  create repositories.)
+- `gh` CLI is installed but NOT logged in, and the connector rules
+  forbid starting a separate auth flow (gh auth login / PATs /
+  tokens in chat). No other creation route exists.
+- Confirmed via search_repositories: no `xw-xc` repo exists yet.
+  TheXeffect currently has: sandwich-hybrid (private),
+  tatsunoko-vs-capcom-hd-textures (public), xd-vmu-handoff (private).
+
+## What is needed to proceed
+
+Xue creates the empty PUBLIC repo `xw-xc` under TheXeffect on
+github.com (no README/gitignore/license init needed). After that,
+the source push below can run through the connector exactly as
+prepared. NOTE: even then, the v27 Release cannot be created from
+here — the connector catalog has NO create_release tool (releases
+are read-only: list/get only), and the APKs are binary, so they
+cannot be attached through any connector tool. Xue would need to
+create the release in the GitHub web UI and attach the APKs, or
+approve another route.
+
+## Prepared and verified (ready to push the moment the repo exists)
+
+- Source delta vs stock Dolphin HEAD 413bd3d (tree
+  ~/workspace/dolphin-split/dolphin-official): 65 files changed —
+  26 modified + 39 added, ~843 KB total. List: git diff --name-only
+  HEAD + git ls-files --others --exclude-standard.
+- Secret scan of all 65 files: CLEAN. Only match was stock Dolphin
+  code in Source/Android/app/build.gradle.kts lines 55-68, which
+  reads keystore path/passwords from gradle properties at build
+  time — no keystore file, password, or key material in any file.
+  No ROMs, BIOS files, or personal art in the set.
+- 55 of the 65 files are text (Kotlin/Java/XML/C++) and fit the
+  connector snapshot push (<=2,000 files, <=16 MiB UTF-8).
+- 10 files are BINARY and cannot go through push_files (UTF-8-only
+  validation): the launcher icons
+  Source/Android/app/src/{xcube,xwii}/res/mipmap-*/ic_launcher.png
+  (5 densities x 2 flavors). They are already inside the release
+  APKs; the pushed source overlay would lack only these PNGs.
+- APKs verified: XW.apk 15,689,757 B sha256
+  55a646f8e8d59ba520a2900c5ad795aa2e8931e9928ae443fe93683a528849be;
+  XC.apk 15,679,562 B sha256
+  0fbbd2c6c5364039dfaedc30e09cb7142a045ba8073245c667d618df0239df85.
+  Both versionCode 27, peppermini-signed.
+- README top block (verbatim, per Xue's standing rule) and the
+  "What's added on top of stock Dolphin" list were composed and
+  ready; repo description text was composed the same way (block +
+  feature list) and was included in the failed create call.
+
+## Nothing was pushed
+
+No repo created, no commits, no release. Memory file
+~/memory/topics/x-wii-x-cube.md GitHub section updated to record
+the go and this blocker.

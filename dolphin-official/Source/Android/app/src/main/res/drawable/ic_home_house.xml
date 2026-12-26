@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- X-Wii / X-Cube Stage 9.1: ORIGINAL house pictogram for the X-Wii
+     panel's Home button, drawn for this app in the classic Wii menu
+     button spirit - a white house with a gray outline and a gray
+     offset shadow edge underneath, so the glyph looks raised / 3D.
+     Simple geometric house shape (peak roof, eaves, walls, door
+     notch); no Nintendo artwork is used or bundled. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Shadow edge: the same house shape shifted down, in gray,
+         peeking out below the white house to give the raised look. -->
+    <group
+        android:translateY="1.2">
+        <path
+            android:fillColor="#8A8A8A"
+            android:pathData="M12,3 L22,11.5 L20,11.5 L20,21 L14.5,21 L14.5,15.5 L9.5,15.5 L9.5,21 L4,21 L4,11.5 L2,11.5 Z" />
+    </group>
+
+    <!-- The house itself: white fill, gray outline. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#6E6E6E"
+        android:strokeWidth="1.1"
+        android:pathData="M12,3 L22,11.5 L20,11.5 L20,21 L14.5,21 L14.5,15.5 L9.5,15.5 L9.5,21 L4,21 L4,11.5 L2,11.5 Z" />
+</vector>

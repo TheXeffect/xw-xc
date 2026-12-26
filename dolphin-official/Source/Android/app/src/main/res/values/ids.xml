@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X-Wii / X-Cube Stage 4: the library's button_add_directory FAB view
+         was removed, but the id is still used as an abstract action id by
+         MainPresenter (add-directory flow) and TvMainActivity's settings
+         row, so it is declared here to keep those references valid. -->
+    <item name="button_add_directory" type="id" />
+
+    <!-- X-Wii / X-Cube Stage 6: the library's top-right menu items were
+         removed from menu_game_grid.xml (the actions moved to buttons
+         on the bottom-screen companion), but their ids are still used
+         as abstract action ids by MainPresenter.handleOptionSelection
+         and the companion, so they are declared here. -->
+    <item name="menu_grid_options" type="id" />
+    <item name="menu_refresh" type="id" />
+    <item name="menu_open_file" type="id" />
+    <item name="menu_install_wad" type="id" />
+    <item name="menu_load_wii_system_menu" type="id" />
+    <item name="menu_import_wii_save" type="id" />
+    <item name="menu_import_nand_backup" type="id" />
+    <item name="menu_online_system_update" type="id" />
+    <item name="menu_netplay" type="id" />
+    <item name="menu_about" type="id" />
+</resources>

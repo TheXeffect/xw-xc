@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X-Cube fork branding: shown in the main toolbar and About dialog. -->
+    <string name="app_name">XC</string>
+    <!-- Stage 3 library branding header. Stage 8: renamed with the app. -->
+    <string name="brand_title">XC</string>
+    <string name="brand_subtitle">NINTENDO GAMECUBE</string>
+    <!-- Stage 4 centered logo lockup, line 2 (title case). -->
+    <string name="brand_platform_name">Nintendo GameCube</string>
+</resources>

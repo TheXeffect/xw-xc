@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X-Cube Stage 3: OLED splash background + GameCube purple accent.
+         The dolphin_* overrides recolor the whole Material3 scheme purple
+         (light scheme here; dark scheme in values-night/colors.xml). -->
+    <color name="splash_background">#000000</color>
+    <color name="brand_accent">#8B5CF6</color>
+    <color name="brand_accent_dim">#6D28D9</color>
+
+    <color name="dolphin_primary">#6D28D9</color>
+    <color name="dolphin_onPrimary">#FFFFFF</color>
+    <color name="dolphin_primaryContainer">#E9DEFF</color>
+    <color name="dolphin_onPrimaryContainer">#22005D</color>
+    <color name="dolphin_secondary">#625B71</color>
+    <color name="dolphin_secondaryContainer">#E8DEF8</color>
+    <color name="dolphin_onSecondaryContainer">#1D192B</color>
+    <color name="dolphin_tertiary">#7D5260</color>
+    <color name="dolphin_tertiaryContainer">#FFD8E4</color>
+    <color name="dolphin_onTertiaryContainer">#31111D</color>
+    <color name="dolphin_inversePrimary">#C9AFFF</color>
+    <color name="dolphin_filepicker">#6D28D9</color>
+</resources>

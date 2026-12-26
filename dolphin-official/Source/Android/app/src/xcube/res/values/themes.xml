@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- X-Cube Stage 3 splash rebrand: replaces Dolphin's own splash screen
+         (Dolphin logo on dolphin_surface) with X-Cube art on true black. -->
+    <style name="Theme.Dolphin.Splash.Main" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Dolphin.Main</item>
+    </style>
+
+    <style name="Theme.Dolphin.Splash.TV" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Dolphin.TV</item>
+    </style>
+</resources>

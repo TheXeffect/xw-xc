@@ -1,0 +1,97 @@
+Stage 9.10 (versionCode 28) — in-app GitHub update checker, both apps.
+Ordered by Xue 2026-12-25 ~10:39 CST ("can you do that to the XW and
+XC build? Right now?"). Standing rule set the same day: every build
+gets the update check BEFORE it goes to GitHub, added automatically.
+
+DESIGN
+- New file: app/src/main/java/org/dolphinemu/dolphinemu/utils/
+  UpdateChecker.kt (shared code, so both flavors behave identically
+  per the mirror rule; the only flavor difference is which APK asset
+  it looks for, via AppVariant.isWiiOnly).
+- Hook: MainActivity.onCreate calls UpdateChecker.checkForUpdate(this)
+  right after presenter.onCreate(). A @Volatile once-per-process
+  guard means rotations/resumes never re-check.
+- Endpoint: GET https://api.github.com/repos/TheXeffect/xw-xc/
+  releases/latest (Accept: application/vnd.github+json, 10 s
+  connect/read timeouts, plain HttpURLConnection - no new deps).
+  NOTE: the repo does not exist yet (Xue still has to create it);
+  a 404 is just one of the silent paths below.
+- Comparison: release version = first integer in tag_name (tags
+  will look like "v28"); installed version = PackageManager
+  versionCode (longVersionCode on API 28+). Prompt only when the
+  release integer is strictly greater. Unparsable tag -> silent.
+- Prompt: ONE MaterialAlertDialog in MainActivity - title "Update
+  available", message "There's an update - do you want to
+  download?" (strings update_available_title / _message /
+  update_download / update_later). Download opens the release's
+  asset browser_download_url (ACTION_VIEW) for the flavor's APK:
+  exact asset name match "XW.apk"/"XC.apk" first, else the first
+  asset starting with the flavor prefix and ending in .apk.
+- Dismiss memory: SharedPreferences "update_checker",
+  key "dismissed_version". Later button AND prompt cancel (back /
+  outside tap) both record the version; launches with
+  dismissed >= release version stay silent. A still-newer release
+  prompts again.
+- Fail-silent everywhere: offline, repo missing (404), no release,
+  HTTP error, JSON problems, no matching asset, activity finishing
+  when the result lands - all swallowed (Log.debug only). No
+  spinner, no error dialog, app behaves exactly as vc27.
+- INTERNET permission: already declared in AndroidManifest.xml
+  (line 28) - no manifest change, no new permissions.
+- Nothing else touched: A-button fix, defaults, panels, profiles
+  all exactly as vc27. versionCode 27 -> 28 in both flavors
+  (app/build.gradle.kts).
+
+BUILD: stage9-10-build.sh (stage9-9 pipeline: memory gate >=1.5 GB
+sustained, .gradle-home-9.2, -Xmx1024m daemon, --offline
+--max-workers=1, one flavor at a time, zipalign + peppermini sign).
+
+AMENDMENT (Xue, 2026-12-25 ~10:52 CST, before Gradle ever started -
+the build was still in its memory gate): public versioning starts
+fresh. Like WatermelonU's first public release, the public number
+starts at 1.0 regardless of the internal build count.
+- versionName = "1.0" set on BOTH flavors in app/build.gradle.kts;
+  versionCode stays 28 (Android needs the ever-climbing code so
+  updates install over older builds).
+- UpdateChecker rewritten accordingly: it now parses the DOTTED
+  version out of the release tag ("v1.0" / "1.1" / "v1.2.1" - first
+  run of dot-separated numbers anywhere in the tag) and compares it
+  component-wise (shorter side zero-padded, so 1.0 == 1.0.0)
+  against the installed app's versionName from PackageManager -
+  NOT the tag's first integer against versionCode. Newer -> prompt;
+  equal/older/unparsable -> silent. Dismiss memory now stores the
+  normalized version STRING ("1.2.1") under the same prefs key.
+- Scheme going forward: public releases are 1.0, 1.1, 1.2... as
+  versionName + release tag; versionCode keeps incrementing
+  (28, 29, ...) underneath.
+
+BUILD JOURNEY: the memory gate held for ~6 hours across three
+script runs - two runs were killed by runtime/VM restarts while
+gating (MemAvailable sat at ~200-450 MB for hours while other
+cells used the shared pool). The final run was launched detached
+(setsid) so restarts could not take it; memory then freed
+(2.3-5.0 GB), the gate passed 5/5, xwii compiled and delivered,
+then xcube the same way. BUILD SUCCESSFUL for both flavors on
+attempt 1 of the final run.
+
+DELIVERED 2026-12-25 (verified):
+- ~/workspace/your_files/XW.apk - 15,697,949 B, sha256
+  39029c268ae6ef3f728df84f13c9c140a892ab8b7d4ddfb29c41c5a91a7fae55
+- ~/workspace/your_files/XC.apk - 15,683,658 B, sha256
+  1907b30b49cb36a0600db2528e46327aefcc3a28da81488b2af7016938dc7c64
+- Badging (both): correct package (com.xue.xwii / com.xue.xcube),
+  versionCode 28, versionName "1.0", labels XW/XC, native-code
+  arm64-v8a only, INTERNET permission present.
+- apksigner: peppermini cert 68f5c96e8dde4b49f00017dc4ad46d4a
+  7841d251da1963e594a1d7255fd64e76 on both.
+- libmain.so byte-identical to v27 in both (37857c16...) -
+  app-layer-only change, as intended.
+- Checker verified in BOTH dexes: UpdateChecker class, endpoint
+  string "api.github.com/repos/TheXeffect/xw-xc/releases/latest",
+  prefs name "update_checker", key "dismissed_version".
+
+Device test owed: install vc28 over vc27; app must behave exactly
+as vc27 (the xw-xc repo does not exist yet, so the checker stays
+silent - any prompt, spinner, or error would be a bug). Full
+prompt-path test has to wait until the repo + a v1.1 release
+exist.

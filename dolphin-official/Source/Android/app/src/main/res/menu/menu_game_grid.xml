@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- X-Wii / X-Cube Stage 6: the library's top-right items (Grid
+         Options, Refresh, Open File and the whole overflow menu) are
+         GONE from the top screen - Xue found them in the way. Every one
+         of them now lives as a button on the bottom-screen companion,
+         routed to the same MainPresenter.handleOptionSelection
+         handlers. This menu intentionally stays empty; MainActivity
+         still inflates it so the toolbar/menu plumbing is unchanged. -->
+
+</menu>

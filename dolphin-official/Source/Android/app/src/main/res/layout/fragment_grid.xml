@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- X-Wii / X-Cube Stage 3: Steam Deck-style hero header. Shows the
+         focused game's artwork large, over a blurred/darkened version of
+         the same artwork; updates as focus moves through the grid.
+         Stage 4: hero enlarged per Xue's device test - the cover icon in
+         this top banner is now much larger than the grid tiles below
+         (hero weight 7 vs the grid's 4, cover fills the hero's full
+         height, title 38sp). Grid tiles stay uniform.
+         Stage 5: Xue's Stage 4 test showed the 7:4 split left the grid
+         shorter than one full card row (~230dp), so the bottom row of
+         covers was always clipped. Rebalanced to 5:6 - the hero cover
+         still fills the banner height and dwarfs the grid tiles, but
+         the grid gets the majority of the screen back. -->
+    <FrameLayout
+        android:id="@+id/hero_header"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5">
+
+        <!-- Stage 7: Xue asked for the hero BACKGROUND (not the cover
+             art) to sit higher. Negative top/bottom margins make the
+             backdrop render taller than the header and shifted up;
+             the cover below is untouched.
+             Stage 8: v15 test - up a bit MORE (-20dp -> -36dp).
+             Stage 9 (item 9): Stage 8 test - higher STILL, as close to
+             the top corner badges as it can go (-36dp -> -56dp). The
+             branding bar above the hero is also gone now (item 1), so
+             the whole header starts higher on the screen too. -->
+        <ImageView
+            android:id="@+id/hero_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="-56dp"
+            android:layout_marginBottom="-56dp"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+
+        <!-- X-Wii / X-Cube Stage 9.3 (item 9): the scrim gets an id
+             so the hero-art visibility modes can hide it along with
+             the cover and background when the user wants the
+             library wallpaper fully visible. -->
+        <View
+            android:id="@+id/hero_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#B3000000" />
+
+        <!-- Stage 9.4 (item 5): the hero content is restacked
+             VERTICALLY. Xue's v20 test: the cover looked pixelated
+             stretched across the full hero height, and he wants the
+             game title at the TOP of the top screen, centered with
+             the cover. So: title block first (top, centered), then
+             the cover centered in the space BELOW it - the cover
+             gets only the leftover height instead of the full hero
+             height, which makes it a little smaller, and the two
+             can never overlap because they stack in a column.
+             (Stages 3-9.3 had a horizontal row: cover left at full
+             height, title block right with a -46dp lift.) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/hero_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:textColor="#FFFFFF"
+                    android:textSize="38sp"
+                    android:textStyle="bold"
+                    tools:text="Game Title" />
+
+                <TextView
+                    android:id="@+id/hero_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="16sp"
+                    tools:text="Company" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/hero_cover"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:adjustViewBounds="true"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="6">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/grid_games"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            tools:listitem="@layout/card_game" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</LinearLayout>
