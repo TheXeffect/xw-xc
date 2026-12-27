@@ -97,12 +97,12 @@ android {
         create("xwii") {
             dimension = "platform"
             applicationId = "com.xue.xwii"
-            versionCode = 28 // Stage 9.10 vc28 (in-app GitHub update checker; v27 was the Stage 9.9 A-button fix)
+            versionCode = 29 // Stage 9.11 vc29 (A-button menu-pop fix + top-screen menu disabled; vc28 was the Stage 9.10 update checker)
             // Stage 9.10 (vc28): public versioning starts fresh at 1.0
             // for the GitHub release line (Xue 2026-12-25) - versionName
             // is the public number (1.0, 1.1, 1.2...), versionCode keeps
             // climbing underneath so updates install in place.
-            versionName = "1.0"
+            versionName = "1.1"
             // Stage 8 (item 18): final-build rename - display name only;
             // the package ID stays com.xue.xwii so installs remain
             // in-place updates and saves/settings carry over.
@@ -112,10 +112,10 @@ android {
         create("xcube") {
             dimension = "platform"
             applicationId = "com.xue.xcube"
-            versionCode = 28 // Stage 9.10 vc28 (in-app GitHub update checker; v27 was the Stage 9.9 A-button fix)
+            versionCode = 29 // Stage 9.11 vc29 (A-button menu-pop fix + top-screen menu disabled; vc28 was the Stage 9.10 update checker)
             // Stage 9.10 (vc28): public versionName 1.0, same as xwii -
             // see the note on the xwii flavor above.
-            versionName = "1.0"
+            versionName = "1.1"
             // Stage 8 (item 18): final-build rename - display name only;
             // the package ID stays com.xue.xcube so installs remain
             // in-place updates and saves/settings carry over.

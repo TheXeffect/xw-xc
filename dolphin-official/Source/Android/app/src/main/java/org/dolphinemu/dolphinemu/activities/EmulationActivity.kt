@@ -437,6 +437,18 @@ class EmulationActivity : AppCompatActivity(), ThemeProvider {
 
     @Keep
     fun openMenu() {
+        // Stage 9.11 (vc29): the top-screen in-game menu is disabled in
+        // XW/XC (Xue, 2026-12-25) - everything it offered lives on the
+        // bottom-screen panel (Settings, Exit, save/load state,
+        // screenshot, disc swap on XC), and exiting also stays on
+        // long-press Back (onKeyLongPress). Both menu entry points -
+        // Back short-press via toggleMenu and the native HK_MENU
+        // hotkey - funnel through this method, so refusing to open
+        // here disables both. closeMenu()/closeSubmenu() are untouched
+        // and still work if a menu is somehow already visible.
+        if (!TOP_SCREEN_MENU_ENABLED)
+            return
+
         // This can get called from the hotkey thread, so we use launch to move to the main thread
         MainScope().launch {
             if (isDestroyed || menuVisible)
@@ -597,8 +609,45 @@ class EmulationActivity : AppCompatActivity(), ThemeProvider {
             if (ControllerInterface.dispatchKeyEvent(event)) {
                 return true
             }
+            // Stage 9.11 (vc29): the native side only CLAIMS a key event
+            // when the input it just set was polled within the last
+            // second (dispatchKeyEventNative returns
+            // last_polled >= now - ACTIVE_INPUT_TIMEOUT). When it
+            // declines, stock code let the caller's ORIGINAL event fall
+            // through to the framework - and on the Thor, an unconsumed
+            // KEYCODE_BUTTON_B (how the physical A button arrives) is
+            // treated as a Back press by the system layer, landing in
+            // onBackPressed -> toggleMenu, so the in-game menu popped
+            // on every A press (Xue's v26 test, and STILL in vc28).
+            // The vc27 fix (Stage 9.9) swapped the A/B keycodes on the
+            // copy handed to the core, which fixed the game's button
+            // mapping, but it never touched this fall-through: the
+            // event that escapes still carries BUTTON_B. Gamepad
+            // buttons belong to the core - the state was already set
+            // by the forwarding call above - so consume them here and
+            // never let them fall through. KEYCODE_BACK is deliberately
+            // NOT in this set: the controller's Back button keeps its
+            // stock routing (short press -> onBackPressed, long press
+            // -> onKeyLongPress -> exit emulation).
+            if (isGamepadButtonKey(event.keyCode)) {
+                return true
+            }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    private fun isGamepadButtonKey(keyCode: Int): Boolean = when (keyCode) {
+        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_B,
+        KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y,
+        KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1,
+        KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2,
+        KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_BUTTON_SELECT,
+        KeyEvent.KEYCODE_BUTTON_MODE,
+        KeyEvent.KEYCODE_BUTTON_THUMBL, KeyEvent.KEYCODE_BUTTON_THUMBR,
+        KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
+        KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT,
+        KeyEvent.KEYCODE_DPAD_CENTER -> true
+        else -> false
     }
 
     private fun latchingControls() {
@@ -1070,6 +1119,10 @@ class EmulationActivity : AppCompatActivity(), ThemeProvider {
     companion object {
         private const val BACKSTACK_NAME_MENU = "menu"
         private const val BACKSTACK_NAME_SUBMENU = "submenu"
+
+        // Stage 9.11 (vc29): top-screen in-game menu disabled - see
+        // openMenu(). Flip to true to restore stock Dolphin behavior.
+        private const val TOP_SCREEN_MENU_ENABLED = false
 
         private var ignoreLaunchRequests = false
 
